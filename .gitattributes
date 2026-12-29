@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.webp binary
+*.tgz binary
+*.png binary
+client.js linguist-generated=true

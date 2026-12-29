@@ -1,0 +1,3 @@
+- insert:
+    - id: aureon-center
+      name: '@local/dsh-aureon'

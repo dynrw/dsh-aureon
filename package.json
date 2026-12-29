@@ -1,0 +1,51 @@
+{
+  "name": "@local/dsh-aureon",
+  "version": "1.6.5",
+  "private": true,
+  "description": "A central, voice- and session-responsive luminous sphere for DeepSeek Harness.",
+  "type": "module",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "docs/preview.webp",
+    "locale/*.json",
+    "LICENSE",
+    "GUIDE.md",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node build.mjs --check"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.3",
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-session-status",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
